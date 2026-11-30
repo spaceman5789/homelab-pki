@@ -1,0 +1,22 @@
+services:
+  step-ca:
+    image: smallstep/step-ca
+    environment:
+      DOCKER_STEPCA_INIT_NAME: "Homelab CA"
+      DOCKER_STEPCA_INIT_DNS_NAMES: "localhost,step-ca"
+      DOCKER_STEPCA_INIT_PROVISIONER_NAME: "admin"
+    ports:
+      - "9000:9000"
+    volumes:
+      - step:/home/step
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8443:8443"
+    volumes:
+      - ../services/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/certs:ro
+
+volumes:
+  step:
