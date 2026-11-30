@@ -1,1 +1,24 @@
+# --- Secrets: never commit ---
+*.key
+*.pem
+*.p12
+*.pfx
 .provisioner_password
+**/secrets/
+
+# --- Generated PKI artifacts ---
+*.csr
+*.srl
+# Short-lived certificates issued by step-ca (regenerate with `step ca certificate`)
+openssl-manual/certs/
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/
